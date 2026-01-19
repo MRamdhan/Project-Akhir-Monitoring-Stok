@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Dashboard Stok</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+  <script src="js/auth.js"></script>
+
+  <div class="container">
+    <div class="sidebar">
+      <h2>STOK APP</h2>
+      <div class="menu">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="dashboard-data_barang.html">Data Barang</a>
+      </div>
+      <span class="logout" onclick="logout()">Logout</span>
+    </div>
+
+    <div class="content">
+      <h2 class="navbar">Monitoring Stok</h2>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Total Barang</h3>
+          <p id="totalBarang">0</p>
+        </div>
+      </div>
+
+      <h3 style="margin: 10px;">Data Barang</h3>
+
+      <div class="form">
+        <input type="hidden" id="id_barang">
+        <input type="text" id="nama_barang" placeholder="Nama Barang">
+        <input type="number" id="stok" placeholder="Stok">
+        <input type="text" id="satuan" placeholder="Satuan">
+
+        <button onclick="tambahBarang()" id="btnTambah">Tambah</button>
+        <button onclick="updateBarang()" id="btnUpdate" style="display:none;">Update</button>
+      </div>
+
+      <div class="table">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama</th>
+              <th>Stok</th>
+              <th>Satuan</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="dataBarang"></tbody>
+        </table>
+      </div>
+
+      <h3 style="margin: 10px;">Transaksi Stok</h3>
+
+      <div class="form">
+        <select id="tipe">
+          <option value="MASUK">Stok Masuk</option>
+          <option value="KELUAR">Stok Keluar</option>
+        </select>
+
+        <input type="number" id="jumlah" placeholder="Jumlah">
+        <input type="text" id="keterangan" placeholder="Keterangan">
+        <button onclick="transaksiStok()">Proses</button>
+      </div>
+
+      <h3 style="margin: 10px;">Riwayat Stok</h3>
+        <p id="barangAktif" style="margin:10px; font-weight:bold;">
+        Pilih barang untuk melihat riwayat
+        </p>
+
+      <div class="table">
+        <table>
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Barang</th>
+              <th>Tipe</th>
+              <th>Jumlah</th>
+              <th>Keterangan</th>
+            </tr>
+          </thead>
+          <tbody id="historyStok"></tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/barang.js"></script>
+</body>
+
+</html>
